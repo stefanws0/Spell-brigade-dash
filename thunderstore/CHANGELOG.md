@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.3
 
 - Co-op (not yet tested with two players): Blazing Dash's fire now really burns enemies when a joined player dashes, not only when the host does. The joined player's game tells the host where the flames are. Both need the mod.
 
