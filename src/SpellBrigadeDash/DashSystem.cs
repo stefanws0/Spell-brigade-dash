@@ -142,6 +142,7 @@ internal sealed class DashSystem
             _fx.Update(dt);
             _gameFire.Update(now);
             _blaze.Update(now);
+            BlazeNet.Tick(now);
             var allowed = p != null && Time.timeScale > 0f && !Locator.IsDead(p);
             _bar.Update(p, _charges, allowed, now, Time.unscaledDeltaTime);
             ModLog.StepOnce("frame-ok", "first frame completed");
@@ -372,6 +373,7 @@ internal sealed class DashSystem
                 var spot = feet - a.Dir * back;
                 if (!_gameFire.TrySpawn(p, spot, _fx.Root.transform, life, now, _blaze.SizeMultiplier)) _fx.SpawnFlame(p, spot, life);
                 _blaze.AddFlame(spot, a.FlameRadius, now + life);
+                BlazeNet.LocalFlame(spot, a.FlameRadius, life, _blaze.PerTick(now)); // co-op: the host burns for a joined player
                 a.NextFlameAt += a.FlameSpacing;
             }
         }

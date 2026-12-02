@@ -63,6 +63,14 @@ internal sealed class BlazeDamage
         return FlameRadiusFactor * p.VisualSize * Math.Max(0.05f, ModConfig.GameFireScale.Value) * _sizeMultiplier;
     }
 
+    /// <summary>Fire damage per tick right now (base x your Damage %), as the local hits use.</summary>
+    public float PerTick(float now)
+    {
+        if (_off) return 0f;
+        RefreshStats(now);
+        return BlazeMath.PerTick(BaseDamage(), _damageMultiplier);
+    }
+
     public void AddFlame(Vector3 ground, float radius, float until)
     {
         if (!_off) _ticks.AddFlame(ground.x, ground.z, radius, until);
